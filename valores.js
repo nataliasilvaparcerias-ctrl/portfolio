@@ -2,7 +2,7 @@
    O portfólio público (index.html) não tem nenhum preço. */
 (function () {
   /* ===================== VALORES (edite aqui) ===================== */
-  const WHATS = "5563999417642";
+  const WHATS = "5563992264116";
 
   /* Pacotes UGC · por: preço em reais · de: preço riscado (opcional) · destaque: o pacote recomendado */
   const etapasUGC = ["Triagem", "Roteiro", "Gravação", "Edição", "Pós-venda", "Entrega em até 7 dias após o recebimento do produto"];
@@ -15,8 +15,10 @@
       itens: ["2 fotos bônus", ...etapasUGC, "6 meses de direito de imagem"] }
   ];
 
-  /* Influenciadora e Diário da Noiva · o título precisa ser igual ao do cartão no portfólio
-     preco: valor "a partir de" · unidade: o que o valor cobre */
+  /* Influenciadora, Diário da Noiva e Especial Fim de Ano · o título precisa ser igual ao do cartão no portfólio
+     preco: valor "a partir de" · unidade: o que o valor cobre
+     Pacotes de fim de ano ainda sem preço (cartão aparece com "Quero esse pacote", sem valor):
+     "Guia de presentes", "Unboxing de Natal", "Look de Réveillon", "Mesa de festa", "Natal em casal", "Ano novo, rotina nova" */
   const precos = {
     "Reels no meu perfil":     { preco: 900,  unidade: "por reels" },
     "Sequência de stories":    { preco: 350,  unidade: "3 stories" },
@@ -120,7 +122,7 @@
      <p class="painel-subtitulo">O que eu crio para a sua marca</p>`);
 
   /* Influenciadora e Diário da Noiva: preço em cada cartão */
-  document.querySelectorAll("#grade-infl .servico, #grade-noiva .servico").forEach((cartao) => {
+  document.querySelectorAll("#grade-infl .servico, #grade-noiva .servico, #grade-fimdeano .servico").forEach((cartao) => {
     const titulo = cartao.querySelector("h3").textContent.trim();
     const v = precos[titulo];
     if (!v) return;
@@ -135,14 +137,16 @@
   const nota = q(".painel-nota");
   if (nota) nota.textContent = "O orçamento final pode mudar conforme o roteiro, o prazo e o tempo de uso do conteúdo em anúncios.";
 
-  /* Black Friday: mesma data da faixa (a sexta depois da 4ª quinta de novembro), some depois */
+  /* Black Friday: desligada (a temporada agora é o Especial Fim de Ano).
+     Para usar de novo, troque MOSTRAR_BLACK para true: a seção aparece de 1º de outubro até a Black Friday. */
+  const MOSTRAR_BLACK = false;
   const blackFriday = (ano) => {
     const d = new Date(ano, 10, 1);
     return new Date(ano, 10, 1 + ((4 - d.getDay() + 7) % 7) + 22);
   };
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const bf = blackFriday(hoje.getFullYear());
-  if (hoje <= bf) {
+  if (MOSTRAR_BLACK && hoje >= new Date(bf.getFullYear(), 9, 1) && hoje <= bf) {
     const data = bf.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
     const prazo = hoje.getTime() === bf.getTime()
       ? "Último dia: pague hoje e agende a gravação até dezembro"
@@ -168,7 +172,7 @@
 
   /* Link para cada marca: valores.html?marca=Nome&aba=noiva
      marca: aparece "Preparado para Nome" na seção de serviços
-     aba: ugc, influenciadora, noiva ou black (abre direto nessa parte) */
+     aba: ugc, influenciadora, noiva, fimdeano ou black (abre direto nessa parte) */
   const params = new URLSearchParams(location.search);
   const marca = (params.get("marca") || "").trim();
   if (marca) {
@@ -176,7 +180,7 @@
     document.title = `Natalia Silva · Portfólio para ${marca}`;
   }
   const aba = (params.get("aba") || "").toLowerCase();
-  const abaId = { ugc: "aba-ugc", influenciadora: "aba-infl", noiva: "aba-noiva" }[aba];
+  const abaId = { ugc: "aba-ugc", influenciadora: "aba-infl", noiva: "aba-noiva", fimdeano: "aba-fimdeano" }[aba];
   if (abaId) q("#" + abaId).click();
   const destino = aba === "black" && q("#black") ? q("#black") : (abaId || aba === "valores") ? q("#servicos") : null;
   if (destino) setTimeout(() => destino.scrollIntoView(), 300);
