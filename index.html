@@ -86,7 +86,10 @@ section[id]{scroll-margin-top:90px}
 .barra a.circulo{text-decoration:none}
 .barra a.circulo:hover{background:rgba(236,225,208,.15)}
 
-/* ============ FAIXA DA BLACK FRIDAY (aparece de 1º de outubro até o dia da Black Friday) ============ */
+/* ============ FAIXA DE CAMPANHA DO TOPO (hoje: Especial Fim de Ano; datas em FIM_DE_ANO no script) ============ */
+.aba-festa{color:var(--nude)}
+.servico--festa .num{color:var(--nude)}
+.servico .ideal{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--nude);margin:10px 0 0}
 .faixa-bf{position:fixed;top:0;left:0;right:0;z-index:101;height:54px;display:flex;align-items:center;overflow:hidden;
   background:var(--nude);color:var(--vinho);border-bottom:3px solid var(--vinho);box-shadow:0 6px 18px -12px rgba(61,11,11,.6)}
 .faixa-bf[hidden]{display:none}
@@ -516,9 +519,9 @@ section[id]{scroll-margin-top:90px}
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- Faixa com a contagem para a Black Friday (o texto e a data são calculados no script) -->
+<!-- Faixa de campanha do topo (hoje: Especial Fim de Ano; o texto e as datas são calculados no script) -->
 <!-- O botão "Garantir vaga" abre o WhatsApp com uma mensagem pronta pedindo orçamento -->
-<aside class="faixa-bf" id="faixa-bf" aria-label="Contagem para a Black Friday" hidden>
+<aside class="faixa-bf" id="faixa-bf" aria-label="Especial Fim de Ano" hidden>
   <div class="bf-trilho" id="bf-trilho"></div>
 </aside>
 
@@ -775,6 +778,7 @@ section[id]{scroll-margin-top:90px}
         <button class="aba" role="tab" id="aba-ugc" aria-selected="true" aria-controls="painel-ugc">UGC para a marca</button>
         <button class="aba" role="tab" id="aba-infl" aria-selected="false" aria-controls="painel-infl" tabindex="-1">Influenciadora</button>
         <button class="aba" role="tab" id="aba-noiva" aria-selected="false" aria-controls="painel-noiva" tabindex="-1">Diário da Noiva</button>
+        <button class="aba aba-festa" role="tab" id="aba-fimdeano" aria-selected="false" aria-controls="painel-fimdeano" tabindex="-1">✦ Fim de Ano</button>
       </div>
       <div class="painel" id="painel-ugc" role="tabpanel" aria-labelledby="aba-ugc">
         <p class="painel-intro">Eu crio, você publica. Conteúdo com direitos de uso para o perfil, site e anúncios da sua marca.</p>
@@ -787,6 +791,11 @@ section[id]{scroll-margin-top:90px}
       <div class="painel" id="painel-noiva" role="tabpanel" aria-labelledby="aba-noiva" hidden>
         <p class="painel-intro">Sua marca dentro da história real de um casamento. Ideal para vestidos, beleza, joias, decoração, buffet, casa, viagem e lua de mel.</p>
         <ul class="servicos-grade" id="grade-noiva"></ul>
+      </div>
+      <!-- Especial Fim de Ano: os pacotes vêm do array "pacotesFimDeAno" e a aba só aparece na temporada (veja FIM_DE_ANO no script) -->
+      <div class="painel" id="painel-fimdeano" role="tabpanel" aria-labelledby="aba-fimdeano" hidden>
+        <p class="painel-intro">Natal, Réveillon e o começo do ano são as datas em que mais se compra. Escolha um pacote e garanta sua vaga: entrego em até 5 dias depois do roteiro aprovado.</p>
+        <ul class="servicos-grade" id="grade-fimdeano"></ul>
       </div>
       <p class="painel-nota">Me chama no WhatsApp contando o que a sua marca precisa e eu te envio a tabela de valores com os pacotes.</p>
     </div>
@@ -1156,6 +1165,23 @@ const servicosInfluenciadora = [
 ];
 
 /* Diário da Noiva (pacotes para marcas aparecerem no meu quadro de casamento) */
+/* Especial Fim de Ano: datas em que a faixa do topo e a aba de pacotes aparecem.
+   Fora dessas datas elas somem sozinhas e voltam no ano seguinte. */
+const FIM_DE_ANO = {
+  faixaDe: { mes: 12, dia: 1 },  faixaAte: { mes: 12, dia: 31 },   // faixa com a contagem
+  abaDe:   { mes: 12, dia: 1 },  abaAte:   { mes: 1,  dia: 15 }    // aba de pacotes (vai até janeiro)
+};
+
+/* Pacotes do Especial Fim de Ano */
+const pacotesFimDeAno = [
+  { titulo: "Guia de presentes",     descricao: "Vídeo no formato \"presentes para quem você ama\", mostrando seus produtos como a escolha certa para o Natal.", ideal: "lojas, beleza, moda, joias e casa" },
+  { titulo: "Unboxing de Natal",     descricao: "Abrindo o seu kit com clima natalino: embalagem, detalhes e a reação de quem ganhou um presente.", ideal: "kits, cosméticos, perfumes e acessórios" },
+  { titulo: "Look de Réveillon",     descricao: "Do branco ao dourado: look, make e cabelo para a virada, com dicas de amiga para arrasar.", ideal: "moda, make, cabelo e joias" },
+  { titulo: "Mesa de festa",         descricao: "Receitas e drinks para a ceia e para o Réveillon, com o seu produto no centro da mesa.", ideal: "alimentos, bebidas, casa e decoração" },
+  { titulo: "Natal em casal",        descricao: "Conteúdo com o Diogo: troca de presentes, rotina de casal e o clima de Natal a dois.", ideal: "presentes, casa, viagem e experiências" },
+  { titulo: "Ano novo, rotina nova", descricao: "Metas de janeiro: treino, alimentação e autocuidado para começar o ano com a sua marca.", ideal: "fitness, suplementos, skincare e apps" }
+];
+
 const servicosNoiva = [
   { titulo: "Fornecedora oficial",   descricao: "Sua marca entra na história dos preparativos como escolha minha para o grande dia." },
   { titulo: "Episódio patrocinado",  descricao: "Um episódio do Diário da Noiva dedicado ao seu produto ou serviço." },
@@ -1392,6 +1418,26 @@ const cardsServico = (lista) => lista.map((s, i) => `
 $("#grade-ugc").innerHTML = cardsServico(servicosUGC);
 $("#grade-infl").innerHTML = cardsServico(servicosInfluenciadora);
 $("#grade-noiva").innerHTML = cardsServico(servicosNoiva);
+
+/* Especial Fim de Ano: confere se hoje está dentro da temporada (que vira de um ano para o outro) */
+const naTemporada = (de, ate) => {
+  const hoje = new Date(), n = (hoje.getMonth() + 1) * 100 + hoje.getDate();
+  const a = de.mes * 100 + de.dia, b = ate.mes * 100 + ate.dia;
+  return a <= b ? (n >= a && n <= b) : (n >= a || n <= b);
+};
+if (naTemporada(FIM_DE_ANO.abaDe, FIM_DE_ANO.abaAte)) {
+  $("#grade-fimdeano").innerHTML = pacotesFimDeAno.map((p, i) => `
+    <li><article class="servico servico--festa">
+      <span class="num">${String(i + 1).padStart(2, "0")} · especial fim de ano</span>
+      <h3>${esc(p.titulo)}</h3>
+      <p>${esc(p.descricao)}</p>
+      <p class="ideal">Ideal para ${esc(p.ideal)}</p>
+      <a class="pedir" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi, Natalia! Vi seu portfólio e quero o pacote "${p.titulo}" do Especial Fim de Ano.`)}" target="_blank" rel="noopener">Quero esse pacote <svg aria-hidden="true"><use href="#seta-dir"/></svg></a>
+    </article></li>`).join("");
+} else {
+  $("#aba-fimdeano").remove();
+  $("#painel-fimdeano").remove();
+}
 $("#intro-infl").textContent = `Sua marca nos meus perfis, para ${seguidores} e ${seguidoresTiktok} que confiam nas minhas dicas.`;
 
 /* Contagem até o casamento */
@@ -1459,37 +1505,40 @@ $("#compartilhar").addEventListener("click", async (e) => {
   setTimeout(() => { botao.textContent = "Compartilhar portfólio"; }, 2500);
 });
 
-/* Faixa da Black Friday: a data é calculada sozinha (a sexta depois da 4ª quinta de novembro).
-   Aparece de 1º de outubro até o dia da Black Friday e some depois. */
+/* Faixa do Especial Fim de Ano: conta os dias até o Natal e, depois dele, até o Réveillon.
+   Aparece nas datas de FIM_DE_ANO (faixaDe até faixaAte) e some depois. */
 (function () {
-  const blackFriday = (ano) => {
-    const d = new Date(ano, 10, 1);                     // 1º de novembro
-    const primeiraQuinta = 1 + ((4 - d.getDay() + 7) % 7);
-    return new Date(ano, 10, primeiraQuinta + 21 + 1);  // 4ª quinta + 1 dia
-  };
+  if (!naTemporada(FIM_DE_ANO.faixaDe, FIM_DE_ANO.faixaAte)) return;
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  let bf = blackFriday(hoje.getFullYear());
-  if (hoje > bf) bf = blackFriday(hoje.getFullYear() + 1);
-  const inicio = new Date(bf.getFullYear(), 9, 1);     // 1º de outubro
-  if (hoje < inicio) return;
-  const dias = Math.round((bf - hoje) / 86400000);
-  const data = bf.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
-  const textoDias = dias === 0 ? "<b>É hoje!</b>" : `Faltam <b>${dias}</b> ${dias === 1 ? "dia" : "dias"}`;
-  const msg = `Oi, Natalia! Vi seu portfólio e quero garantir minha vaga para a Black Friday (${data}).`;
-  const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  const ano = hoje.getMonth() === 11 ? hoje.getFullYear() : hoje.getFullYear() - 1;
+  const natal = new Date(ano, 11, 25), reveillon = new Date(ano, 11, 31);
+  const faltam = (d) => Math.round((d - hoje) / 86400000);
+  const plural = (n) => `<b>${n}</b> ${n === 1 ? "dia" : "dias"}`;
+  let textoDias;
+  if (hoje < natal) textoDias = `Faltam ${plural(faltam(natal))} para o Natal`;
+  else if (+hoje === +natal) textoDias = "<b>Feliz Natal!</b>";
+  else if (hoje < reveillon) textoDias = `Faltam ${plural(faltam(reveillon))} para o Réveillon`;
+  else textoDias = "<b>É hoje: Réveillon!</b>";
   const grupo = (copia) => `
     <div class="bf-grupo"${copia ? ' aria-hidden="true"' : ""}>
-      <span class="bf-selo">Black Friday</span>
-      <span class="bf-dias" title="Black Friday: ${data}">${textoDias}</span>
-      <span class="bf-frase">Criativos que vendem</span>
-      <a class="bf-botao" href="${link}" target="_blank" rel="noopener"${copia ? ' tabindex="-1"' : ""}>Garantir vaga →</a>
+      <span class="bf-selo">✦ Especial Fim de Ano</span>
+      <span class="bf-dias">${textoDias}</span>
+      <span class="bf-frase">Conteúdos para Natal e Réveillon</span>
+      <a class="bf-botao bf-pacotes" href="#servicos"${copia ? ' tabindex="-1"' : ""}>Ver pacotes →</a>
       <span class="bf-sep" aria-hidden="true">✦</span>
     </div>`;
   // metade original + metade repetida, para o movimento não ter emenda
   const metade = (copia) => [0, 1, 2, 3].map((i) => grupo(copia || i > 0)).join("");
   $("#bf-trilho").innerHTML = metade(false) + metade(true);
+  $("#faixa-bf").setAttribute("aria-label", "Especial Fim de Ano");
   $("#faixa-bf").hidden = false;
   document.body.classList.add("com-bf");
+  /* "Ver pacotes" abre a aba Fim de Ano dos serviços */
+  $("#bf-trilho").addEventListener("click", (e) => {
+    if (!e.target.closest(".bf-pacotes")) return;
+    const aba = document.getElementById("aba-fimdeano");
+    if (aba) ativarAba(aba);
+  });
 })();
 
 /* Ano automático */
